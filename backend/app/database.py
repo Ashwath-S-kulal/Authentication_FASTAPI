@@ -50,13 +50,26 @@ load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
-    raise RuntimeError("DATABASE_URL is not configured")
+    raise RuntimeError("DATABASE_URL is missing in environment variables")
+
+# Use PyMySQL as the SQLAlchemy driver
+if DATABASE_URL.startswith("mysql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "mysql://",
+        "mysql+pymysql://",
+        1
+    )
 
 engine = create_engine(
     DATABASE_URL,
     echo=False,
     pool_pre_ping=True,
-    pool_recycle=300
+    pool_recycle=300,
+    pool_size=1,
+    max_overflow=0,
+    connect_args={
+        "ssl": {"check_hostname": True}
+    }
 )
 
 SessionLocal = sessionmaker(
