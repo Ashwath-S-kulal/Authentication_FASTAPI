@@ -1,0 +1,30 @@
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install fastapi uvicorn sqlalchemy pymysql python-dotenv
+
+pip install -r requirements.txt
+
+pip list
+
+Whenever you install additional packages, update your requirements file using:
+pip freeze > requirements.txt
+
+
+to run backend
+uvicorn app.main:app --reload
+
+
+pip install "pwdlib[argon2]"
+
+## Authentication API
+
+- `POST /auth/signup` accepts `full_name`, `email`, and `password`, creates the user, and returns the account details without the password hash.
+- `POST /auth/login` accepts `email` and `password`, verifies the saved password, and returns the account details on success. It also sets an HTTP-only session cookie.
+- `GET /auth/me` returns the signed-in account using that cookie. The frontend checks this endpoint after a refresh to restore Redux auth state.
+- `PATCH /auth/me` updates the signed-in user's `full_name` and `email`; email addresses must remain unique.
+- `POST /auth/logout` clears the session cookie.
+- The `users` table is created automatically when the API starts. Configure the `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, and `DB_NAME` environment variables before starting the backend.
+- Set a stable `SESSION_SECRET_KEY` in your backend environment to keep sessions valid across backend restarts. Set `SESSION_HTTPS_ONLY=true` when serving the backend over HTTPS.
+- The frontend uses `http://localhost:8000` by default; set `VITE_API_URL` to use a different backend URL.
