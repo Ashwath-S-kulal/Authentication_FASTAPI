@@ -86,6 +86,7 @@ def current_user(user: User = Depends(get_authenticated_user)) -> User:
     return user
 
 
+
 @router.patch("/me", response_model=UserResponse)
 def update_current_user(
     payload: UserProfileUpdate,
