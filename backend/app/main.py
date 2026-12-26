@@ -25,7 +25,6 @@ if not SESSION_SECRET_KEY:
     SESSION_SECRET_KEY = secrets.token_urlsafe(32)
 
 
-
 session_https_only = os.getenv("SESSION_HTTPS_ONLY")
 SESSION_HTTPS_ONLY = (
     session_https_only.lower() == "true"
