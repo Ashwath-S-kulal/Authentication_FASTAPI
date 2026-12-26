@@ -47,7 +47,7 @@ function HomePage({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <a href="#home" className="text-lg font-bold tracking-tight">
-            Secure<span className="text-indigo-600">Auth</span>
+            <span className="text-indigo-600">Auth web</span>
           </a>
           <nav
             aria-label="Main navigation"
