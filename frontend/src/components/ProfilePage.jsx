@@ -135,13 +135,13 @@ function ProfilePage({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
           <button
             type="button"
             onClick={onBackToHome}
             className="text-lg font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
-            Secure<span className="text-indigo-600">Auth</span>
+            <span className="text-indigo-600">Auth web</span>
           </button>
           <div className="flex items-center gap-2">
             <button
@@ -163,7 +163,7 @@ function ProfilePage({
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
         <div className="mb-8">
           <p className="text-sm font-semibold text-indigo-600">Your account</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
