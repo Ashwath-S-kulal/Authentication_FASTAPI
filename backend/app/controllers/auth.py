@@ -82,6 +82,7 @@ def get_authenticated_user(
 
 
 @router.get("/me", response_model=UserResponse)
+@router.get("/restoreSession", response_model=UserResponse)
 def current_user(user: User = Depends(get_authenticated_user)) -> User:
     return user
 
