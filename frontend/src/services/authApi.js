@@ -70,7 +70,7 @@ export function updateProfileRequest(payload) {
 
 export async function getCurrentUser() {
   try {
-    return await request('/auth/restoreSession')
+    return await request('/auth/me')
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return null
