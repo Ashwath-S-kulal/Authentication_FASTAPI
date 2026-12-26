@@ -82,3 +82,5 @@ export async function getCurrentUser() {
 export function logoutRequest() {
   return request('/auth/logout', { method: 'POST' })
 }
+
+
