@@ -1,7 +1,4 @@
-const apiUrl = (import.meta.env.BACKEND_URL || 'http://localhost:8000').replace(
-  /\/+$/,
-  '',
-)
+const apiUrl = (import.meta.env.BACKEND_URL)
 
 class ApiError extends Error {
   constructor(message, status) {
