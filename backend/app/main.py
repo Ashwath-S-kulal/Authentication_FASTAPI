@@ -15,9 +15,19 @@ from app.controllers.auth import router as auth_router
 
 load_dotenv()
 
-SESSION_SECRET_KEY = os.getenv("SESSION_SECRET_KEY") or secrets.token_urlsafe(32)
-SESSION_HTTPS_ONLY = os.getenv("SESSION_HTTPS_ONLY", "false").lower() == "true"
 FRONTEND_URL = os.getenv("FRONTEND_URL", "").rstrip("/")
+SESSION_SECRET_KEY = os.getenv("SESSION_SECRET_KEY")
+if not SESSION_SECRET_KEY:
+    if os.getenv("VERCEL") == "1":
+        raise RuntimeError("SESSION_SECRET_KEY must be configured on Vercel.")
+    SESSION_SECRET_KEY = secrets.token_urlsafe(32)
+
+session_https_only = os.getenv("SESSION_HTTPS_ONLY")
+SESSION_HTTPS_ONLY = (
+    session_https_only.lower() == "true"
+    if session_https_only is not None
+    else FRONTEND_URL.lower().startswith("https://")
+)
 
 # 2. Lifespan function
 @asynccontextmanager
