@@ -28,15 +28,6 @@ function App() {
     dispatch(restoreSession())
   }, [dispatch])
 
-  useEffect(() => {
-    const titles = {
-      '/': 'Home',
-      '/login': 'Sign In',
-      '/signup': 'Create Account',
-      '/profile': 'Profile',
-    }
-    document.title = titles[location.pathname] || 'Workspace'
-  }, [location.pathname])
 
   const handleSignOut = () => {
     dispatch(logoutUser())
