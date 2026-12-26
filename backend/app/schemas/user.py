@@ -63,3 +63,4 @@ class UserResponse(BaseModel):
     id: int
     full_name: str
     email: str
+    profile_picture_url: str | None = None

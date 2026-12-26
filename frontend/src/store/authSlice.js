@@ -91,6 +91,9 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    setUser(state, action) {
+      state.user = action.payload
+    },
     clearLoginError(state) {
       state.loginError = null
     },
@@ -189,6 +192,7 @@ export const {
   clearProfileError,
   clearSignupEmail,
   clearSignupError,
+  setUser,
 } = authSlice.actions
 
 export default authSlice.reducer

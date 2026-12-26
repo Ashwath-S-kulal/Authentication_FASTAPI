@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
 import {
   clearLoginError,
   clearSignupEmail,
@@ -71,62 +72,19 @@ function LoginPage({
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex">
-      {/* Left branding panel (desktop) */}
-      <div className="relative hidden lg:flex lg:w-[46%] flex-col justify-between overflow-hidden bg-slate-950 p-12 text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-indigo-500/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 h-[28rem] w-[28rem] translate-x-1/4 translate-y-1/4 rounded-full bg-sky-500/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:24px_24px]"
-        />
-
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500 shadow-lg shadow-indigo-500/30">
-            <svg
-              className="h-5 w-5 text-white"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          <span className="text-lg font-semibold tracking-tight">
-            Workspace
-          </span>
-        </div>
-
-        <div className="relative z-10 max-w-md space-y-5">
-          <h1 className="text-4xl font-semibold tracking-tight leading-tight text-white">
-            Focus on the work that moves things forward.
-          </h1>
-          <p className="text-base leading-relaxed text-slate-300">
-            Sign in to access your projects, track updates, and stay in sync
-            from one clean dashboard.
-          </p>
-        </div>
-
-        <div className="relative z-10 flex items-center gap-3 text-sm text-slate-400">
-          <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
-          <span>Passwords are protected with secure, one-way hashing</span>
-        </div>
-      </div>
 
       {/* Right form panel */}
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-12 sm:px-10">
         <div className="w-full max-w-md">
+          <div className="mb-5">
+            <Link
+              to="/"
+              className="inline-flex rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              Back to home
+            </Link>
+          </div>
+
           {/* Mobile brand header */}
           <div className="mb-8 flex items-center justify-center gap-2.5 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 shadow-sm">

@@ -16,11 +16,15 @@ from app.controllers.auth import router as auth_router
 load_dotenv()
 
 FRONTEND_URL = os.getenv("FRONTEND_URL", "").rstrip("/")
+
+
 SESSION_SECRET_KEY = os.getenv("SESSION_SECRET_KEY")
 if not SESSION_SECRET_KEY:
     if os.getenv("VERCEL") == "1":
         raise RuntimeError("SESSION_SECRET_KEY must be configured on Vercel.")
     SESSION_SECRET_KEY = secrets.token_urlsafe(32)
+
+
 
 session_https_only = os.getenv("SESSION_HTTPS_ONLY")
 SESSION_HTTPS_ONLY = (

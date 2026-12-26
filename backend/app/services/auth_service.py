@@ -7,6 +7,7 @@ from app.repositories.user_repository import (
     create_user,
     get_user_by_email,
     get_user_by_id,
+    update_profile_picture as save_profile_picture,
     update_user as save_user,
 )
 
@@ -74,3 +75,11 @@ def update_user_profile(
         if existing_user and existing_user.id != user_id:
             raise EmailAlreadyRegisteredError from None
         raise
+
+
+def update_profile_picture(
+    db: Session,
+    user: User,
+    profile_picture_url: str,
+) -> User:
+    return save_profile_picture(db, user, profile_picture_url)

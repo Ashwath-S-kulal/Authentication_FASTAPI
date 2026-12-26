@@ -11,15 +11,19 @@ class ApiError extends Error {
   }
 }
 
-async function request(path, { method = 'GET', payload } = {}) {
+async function request(path, { method = 'GET', payload, timeout = 8000 } = {}) {
   const options = {
     method,
     credentials: 'include',
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(timeout),
   }
   if (payload !== undefined) {
-    options.headers = { 'Content-Type': 'application/json' }
-    options.body = JSON.stringify(payload)
+    if (payload instanceof FormData) {
+      options.body = payload
+    } else {
+      options.headers = { 'Content-Type': 'application/json' }
+      options.body = JSON.stringify(payload)
+    }
   }
 
   let response
@@ -67,6 +71,16 @@ export function loginRequest(payload) {
 
 export function updateProfileRequest(payload) {
   return request('/auth/me', { method: 'PATCH', payload })
+}
+
+export function uploadProfilePictureRequest(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request('/auth/me/profile-picture', {
+    method: 'POST',
+    payload: formData,
+    timeout: 30000,
+  })
 }
 
 export async function getCurrentUser() {

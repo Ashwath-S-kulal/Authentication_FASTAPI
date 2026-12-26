@@ -7,3 +7,5 @@ python-dotenv
 pydantic
 pwdlib[argon2]
 itsdangerous
+cloudinary
+python-multipart

@@ -40,3 +40,14 @@ def update_user(
     db.commit()
     db.refresh(user)
     return user
+
+
+def update_profile_picture(
+    db: Session,
+    user: User,
+    profile_picture_url: str,
+) -> User:
+    user.profile_picture_url = profile_picture_url
+    db.commit()
+    db.refresh(user)
+    return user
