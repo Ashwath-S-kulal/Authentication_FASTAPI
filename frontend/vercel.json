@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://fastapi-authentication-backend.vercel.app/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
